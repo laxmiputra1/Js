@@ -1,0 +1,134 @@
+/* App.css */
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* Main container */
+article {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* ===== Video Player ===== */
+article aside:first-child {
+  flex: 3;
+  display: flex;
+  justify-content: center;
+}
+
+video {
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  background: #000;
+}
+
+/* ===== Video List Sidebar ===== */
+article aside:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+  max-height: 85vh;
+  padding-right: 5px;
+}
+
+/* ===== Video List Item (Glassmorphism Style) ===== */
+.video-item {
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  align-items: center;
+}
+
+.video-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Thumbnail */
+.video-item img {
+  width: 130px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Title */
+.video-item h1 {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #fff;
+}
+
+/* ===== Scrollbar ===== */
+article aside:last-child::-webkit-scrollbar {
+  width: 6px;
+}
+
+article aside:last-child::-webkit-scrollbar-thumb {
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  article {
+    flex-direction: column;
+  }
+  
+  article aside:first-child,
+  article aside:last-child {
+    flex: unset;
+    max-height: unset;
+  }
+
+  .video-item img {
+    width: 100px;
+    height: 65px;
+  }
+}
+
+/* ===== HEADER BAR ===== */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app-logo {
+  width: 40px;
+  height: 40px;
+}
+
+.app-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: white;
+}
